@@ -10,12 +10,23 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            List(UIFont.familyNames, id: \.self) { familyName in
+                Section {
+                    ForEach(UIFont.fontNames(forFamilyName: familyName), id: \.self) { fontName in
+                        Text(fontName)
+                            .font(.custom(fontName, size: 18.0))
+                    }
+                } header: {
+                    Text(familyName)
+                }
+            }
+            .clipped()
+            .listStyle(.insetGrouped)
+            
+            Text("NOTE: Simulator results will show macOS fonts installed, too. Best results will be obtained by running on an actual device.")
+                .font(.caption)
+                .padding([.trailing, .leading], 16)
         }
-        .padding()
     }
 }
 
