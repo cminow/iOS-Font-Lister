@@ -10,18 +10,24 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         VStack {
-            List(UIFont.familyNames, id: \.self) { familyName in
-                Section {
-                    ForEach(UIFont.fontNames(forFamilyName: familyName), id: \.self) { fontName in
-                        Text(fontName)
-                            .font(.custom(fontName, size: 18.0))
+            NavigationStack {
+                List(UIFont.familyNames, id: \.self) { familyName in
+                    Section {
+                        ForEach(UIFont.fontNames(forFamilyName: familyName), id: \.self) { fontName in
+                            NavigationLink {
+                                FontDetailView(fontName: fontName, familyName: familyName)
+                            } label: {
+                                Text(fontName)
+                                    .font(.custom(fontName, size: 18.0))
+                            }
+                        }
+                    } header: {
+                        Text(familyName)
                     }
-                } header: {
-                    Text(familyName)
                 }
+                .clipped()
+                .listStyle(.insetGrouped)
             }
-            .clipped()
-            .listStyle(.insetGrouped)
             
             Text("NOTE: Simulator results will show macOS fonts installed, too. Best results will be obtained by running on an actual device.")
                 .font(.caption)
