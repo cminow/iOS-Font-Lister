@@ -16,7 +16,7 @@ struct FontDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                ForEach([8.0, 12.0, 18.0, 24.0, 32.0], id: \.self) { size in
+                ForEach([12.0, 18.0, 24.0, 32.0], id: \.self) { size in
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(Int(size)) pt")
                             .font(.caption)
@@ -26,7 +26,7 @@ struct FontDetailView: View {
                     }
                 }
                 Text("ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 !@#$%&*()")
-                    .font(.custom(fontName, size: 32))
+                    .font(.custom(fontName, size: 18))
             }
             .padding()
         }
