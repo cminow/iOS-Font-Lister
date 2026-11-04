@@ -17,9 +17,10 @@ struct FontDetailView: View {
             VStack(alignment: .leading, spacing: 24) {
                 ForEach([12.0, 18.0, 24.0, 32.0], id: \.self) { size in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(Int(size)) pt")
-                            .font(.caption)
+                        Text(sample.codeSnippet(size: size))
+                            .font(.caption.monospaced())
                             .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
                         Text(sampleText)
                             .font(sample.font(size: size))
                     }
