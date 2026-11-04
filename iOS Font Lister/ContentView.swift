@@ -13,17 +13,18 @@ struct ContentView: View {
             NavigationStack {
                 List {
                     Section("System") {
-                        Text("SF Pro").font(.system(size: 18))
-                        Text("SF Pro Rounded").font(.system(size: 18, design: .rounded))
-                        Text("New York").font(.system(size: 18, design: .serif))
-                        Text("SF Mono").font(.system(size: 18, design: .monospaced))
+                        ForEach(FontSample.systemSamples, id: \.self) { sample in
+                            NavigationLink(value: sample) {
+                                Text(sample.displayName)
+                                    .font(sample.font(size: 18.0))
+                            }
+                        }
                     }
+
                     ForEach(UIFont.familyNames, id: \.self) { familyName in
                         Section {
                             ForEach(UIFont.fontNames(forFamilyName: familyName), id: \.self) { fontName in
-                                NavigationLink {
-                                    FontDetailView(fontName: fontName, familyName: familyName)
-                                } label: {
+                                NavigationLink(value: FontSample.named(fontName)) {
                                     Text(fontName)
                                         .font(.custom(fontName, size: 18.0))
                                 }
@@ -35,6 +36,10 @@ struct ContentView: View {
 
                     
                 }
+                .navigationTitle("Fonts")
+                .navigationDestination(for: FontSample.self) { sample in
+                    FontDetailView(sample: sample)
+                }
                 .clipped()
                 .listStyle(.insetGrouped)
             }
@@ -44,6 +49,17 @@ struct ContentView: View {
                 .padding([.trailing, .leading], 16)
         }
     }
+
+    let weights: [(name: String, weight: Font.Weight)] = [
+        ("Ultralight", .ultraLight), ("Thin", .thin), ("Light", .light),
+        ("Regular", .regular), ("Medium", .medium), ("Semibold", .semibold),
+        ("Bold", .bold), ("Heavy", .heavy), ("Black", .black)
+    ]
+
+    let widths: [(name: String, width: Font.Width)] = [
+        ("Compressed", .compressed), ("Condensed", .condensed),
+        ("Standard", .standard), ("Expanded", .expanded)
+    ]
 }
 
 #Preview {
