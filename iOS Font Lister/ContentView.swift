@@ -33,20 +33,23 @@ struct ContentView: View {
                             Text(familyName)
                         }
                     }
-
-                    
                 }
                 .navigationTitle("Fonts")
                 .navigationDestination(for: FontSample.self) { sample in
                     FontDetailView(sample: sample)
                 }
-                .clipped()
                 .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .background(.blue.opacity(0.2))
+                .safeAreaInset(edge: .bottom) {
+                    Text("NOTE: Simulator results will show macOS fonts installed, too. Best results will be obtained by running on an actual device.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(.bar)
+                }
             }
-            
-            Text("NOTE: Simulator results will show macOS fonts installed, too. Best results will be obtained by running on an actual device.")
-                .font(.caption)
-                .padding([.trailing, .leading], 16)
         }
     }
 
